@@ -20,15 +20,13 @@ def generate_launch_description():
         os.environ.get('GZ_SIM_RESOURCE_PATH', ''),
     ])
 
-    # Just spawn positions -- this is NOT the docking formation.
-    # Docking relationships (who docks to whom) live only in docking_node.py's FORMATION list.
     robots = [
-    {'name': 'robot1', 'x': '0.0',  'y': '0.0'},
-    {'name': 'robot2', 'x': '2.5',  'y': '0.0'},
-    {'name': 'robot3', 'x': '-2.5', 'y': '0.0'},
-    {'name': 'robot4', 'x': '0.0',  'y': '2.5'},
-    {'name': 'robot5', 'x': '0.0',  'y': '-2.5'},
-]
+        {'name': 'robot1', 'x': '0.0',  'y': '0.0'},
+        {'name': 'robot2', 'x': '2.5',  'y': '0.0'},
+        {'name': 'robot3', 'x': '-2.5', 'y': '0.0'},
+        {'name': 'robot4', 'x': '0.0',  'y': '2.5'},
+        {'name': 'robot5', 'x': '0.0',  'y': '-2.5'},
+    ]
 
     actions = [
         SetEnvironmentVariable('IGN_GAZEBO_RESOURCE_PATH', resource_path),
@@ -75,7 +73,6 @@ def generate_launch_description():
             ],
         )]))
 
-    # World-frame ground-truth pose bridge (one, not per-robot)
     actions.append(TimerAction(period=6.0 + len(robots) * 1.0, actions=[Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
@@ -83,6 +80,16 @@ def generate_launch_description():
         output='screen',
         arguments=[
             '/world/dock_world/pose/info@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V',
+        ],
+    )]))
+
+    actions.append(TimerAction(period=6.0 + len(robots) * 1.0, actions=[Node(
+        package='ros_gz_bridge',
+        executable='parameter_bridge',
+        name='set_pose_bridge',
+        output='screen',
+        arguments=[
+            '/world/dock_world/set_pose@ros_gz_interfaces/srv/SetEntityPose',
         ],
     )]))
 

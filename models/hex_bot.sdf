@@ -20,9 +20,10 @@
 
       <collision name="collision">
         <geometry>
-          <box>
-            <size>0.32 0.28 0.06</size>
-          </box>
+          <cylinder>
+            <radius>0.08</radius>
+            <length>0.06</length>
+          </cylinder>
         </geometry>
       </collision>
 
@@ -73,24 +74,6 @@
           <iyz>0.0</iyz>
         </inertia>
       </inertial>
-      <collision name="collision">
-        <geometry>
-          <cylinder>
-            <radius>0.05</radius>
-            <length>0.03</length>
-          </cylinder>
-        </geometry>
-        <surface>
-          <friction>
-            <ode>
-              <mu>4.0</mu>
-              <mu2>4.0</mu2>
-              <slip1>0.02</slip1>
-              <slip2>0.02</slip2>
-            </ode>
-          </friction>
-        </surface>
-      </collision>
       <visual name="visual">
         <geometry>
           <cylinder>
@@ -119,24 +102,6 @@
           <iyz>0.0</iyz>
         </inertia>
       </inertial>
-      <collision name="collision">
-        <geometry>
-          <cylinder>
-            <radius>0.05</radius>
-            <length>0.03</length>
-          </cylinder>
-        </geometry>
-        <surface>
-          <friction>
-            <ode>
-              <mu>4.0</mu>
-              <mu2>4.0</mu2>
-              <slip1>0.02</slip1>
-              <slip2>0.02</slip2>
-            </ode>
-          </friction>
-        </surface>
-      </collision>
       <visual name="visual">
         <geometry>
           <cylinder>
@@ -165,24 +130,6 @@
           <iyz>0.0</iyz>
         </inertia>
       </inertial>
-      <collision name="collision">
-        <geometry>
-          <cylinder>
-            <radius>0.05</radius>
-            <length>0.03</length>
-          </cylinder>
-        </geometry>
-        <surface>
-          <friction>
-            <ode>
-              <mu>4.0</mu>
-              <mu2>4.0</mu2>
-              <slip1>0.02</slip1>
-              <slip2>0.02</slip2>
-            </ode>
-          </friction>
-        </surface>
-      </collision>
       <visual name="visual">
         <geometry>
           <cylinder>
@@ -211,24 +158,6 @@
           <iyz>0.0</iyz>
         </inertia>
       </inertial>
-      <collision name="collision">
-        <geometry>
-          <cylinder>
-            <radius>0.05</radius>
-            <length>0.03</length>
-          </cylinder>
-        </geometry>
-        <surface>
-          <friction>
-            <ode>
-              <mu>4.0</mu>
-              <mu2>4.0</mu2>
-              <slip1>0.02</slip1>
-              <slip2>0.02</slip2>
-            </ode>
-          </friction>
-        </surface>
-      </collision>
       <visual name="visual">
         <geometry>
           <cylinder>
@@ -307,16 +236,12 @@
     <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
       <left_joint>left_front_wheel_joint</left_joint>
       <left_joint>left_rear_wheel_joint</left_joint>
-
       <right_joint>right_front_wheel_joint</right_joint>
       <right_joint>right_rear_wheel_joint</right_joint>
-
       <wheel_separation>0.33</wheel_separation>
       <wheel_radius>0.05</wheel_radius>
-
       <frame_id>odom</frame_id>
       <child_frame_id>chassis</child_frame_id>
-
       <odom_publish_frequency>10</odom_publish_frequency>
     </plugin>
 
